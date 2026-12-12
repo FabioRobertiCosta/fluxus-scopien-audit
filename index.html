@@ -7,6 +7,10 @@
       name="description"
       content="Scopien × Fluxus | Executive Salesforce Administrator & UX/DX Technical Audit prepared for Farah Bashir and team."
     />
+
+    <link rel="shortcut icon" href="./images/favicon-fluxus.jpg" type="image/jpeg" />
+    <link rel="icon" href="./images/favicon-fluxus.jpg" type="image/jpeg" />
+
     <title>Scopien × Fluxus | Salesforce Admin & UX/DX Technical Audit</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,7 +51,6 @@
         background-color: var(--scopien-bg);
       }
 
-      /* Signature Scopien Top-Right Warm Ambient Glow */
       .scopien-glow-top-right {
         position: absolute;
         top: -120px;
@@ -77,6 +80,14 @@
           transparent 70%
         );
         filter: blur(60px);
+      }
+
+      .hero-highlight {
+        color: #fb923c;
+        background: linear-gradient(90deg, #38bdf8 0%, #fb923c 50%, #f59e0b 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
       }
 
       .audit-card {
@@ -109,12 +120,16 @@
       <div
         class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
       >
-        <!-- Brand Identity -->
+        <!-- Brand Identity with Fluxus Logo -->
         <a href="#hero" class="flex items-center gap-3 group">
           <div
-            class="w-9 h-9 rounded-lg bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center shadow-lg shadow-orange-500/20 group-hover:scale-105 transition-transform"
+            class="w-10 h-10 overflow-hidden rounded-xl flex items-center justify-center bg-black border-2 border-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.45)] group-hover:scale-105 transition-transform shrink-0"
           >
-            <span class="font-mono font-bold text-white text-sm">F×S</span>
+            <img
+              src="./images/favicon-fluxus.jpg"
+              alt="Logo Fluxus"
+              class="w-full h-full object-cover scale-110"
+            />
           </div>
           <div class="flex flex-col">
             <span
@@ -279,14 +294,11 @@
         <div class="grid lg:grid-cols-12 gap-10 items-start">
           <div class="lg:col-span-7">
             <h1
-              class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.15] mb-6"
+              class="text-3xl sm:text-4xl xl:text-[42px] font-extrabold tracking-tight text-white leading-[1.18] mb-6"
               data-i18n="heroTitle"
             >
-              Evaluating Scopien Through the Lens of a
-              <span
-                class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-500"
-                >Salesforce Administrator</span
-              >
+              Evaluating Scopien Through<br />
+              the Lens of <span class="hero-highlight">an Administrator</span>
             </h1>
             <p
               class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8"
@@ -480,9 +492,7 @@
         <div
           id="grid-opportunities"
           class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"
-        >
-          <!-- Populated dynamically via inline script -->
-        </div>
+        ></div>
       </section>
 
       <!-- SECTION 2: CORE STRENGTHS & GOVERNANCE WINS (SCP-08 to SCP-13) -->
@@ -516,9 +526,7 @@
         <div
           id="grid-strengths"
           class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"
-        >
-          <!-- Populated dynamically via inline script -->
-        </div>
+        ></div>
       </section>
 
       <!-- SECTION 3: EXECUTIVE CONCLUSION & ARCHITECTURAL VERDICT -->
@@ -628,10 +636,10 @@
         </div>
       </section>
 
-      <!-- SECTION 4: LEADERSHIP & FRONT-END ARCHITECTURE CREDITS -->
+      <!-- SECTION 4: LEADERSHIP, FRONT-END ARCHITECTURE & CLOSING NOTE -->
       <section
         id="leadership"
-        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 border-t border-slate-800/70"
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 border-t border-slate-800/70 space-y-6"
       >
         <div
           class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 bg-[#131823]/70 border border-slate-800 rounded-2xl p-6 sm:p-8"
@@ -670,6 +678,39 @@
               >Front-End UX/DX</span
             >
           </div>
+        </div>
+
+        <!-- Personal Closing Appreciation & Perspective Note -->
+        <div
+          class="rounded-2xl bg-gradient-to-r from-[#131823] via-[#151c2b] to-[#131823] border border-orange-500/25 p-6 sm:p-8 shadow-xl"
+        >
+          <div class="flex items-center gap-2.5 mb-3">
+            <span
+              class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-orange-500/15 border border-orange-500/40 text-orange-400 text-xs font-bold"
+              >★</span
+            >
+            <span
+              class="text-xs font-mono uppercase tracking-wider text-orange-400 font-semibold"
+              data-i18n="closingNoteTag"
+              >FINAL PERSPECTIVE &amp; APPRECIATION</span
+            >
+          </div>
+          <blockquote
+            class="text-slate-200 text-sm sm:text-base leading-relaxed italic border-l-2 border-orange-500/60 pl-4 space-y-3"
+          >
+            <p data-i18n="closingNoteP1">
+              "I genuinely enjoyed exploring Scopien from the inside out and
+              was impressed by its real-world performance once connected. As
+              anyone who has built or led complex operations knows, it is always
+              far easier to point out areas for improvement from the sidelines
+              than to architect and execute what your team is building."
+            </p>
+            <p data-i18n="closingNoteP2">
+              "My observations here come purely from a place of respect and
+              collaboration - thank you, Farah and the entire Scopien team, for
+              the opportunity and early access to test the platform hands-on."
+            </p>
+          </blockquote>
         </div>
       </section>
     </main>
@@ -771,7 +812,7 @@
           heroBadge:
             "EXECUTIVE TECHNICAL & UX/DX AUDIT · PREPARED FOR FARAH BASHIR & TEAM",
           heroTitle:
-            'Evaluating Scopien Through the Lens of a <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-500">Salesforce Administrator</span>',
+            'Evaluating Scopien Through<br />the Lens of <span class="hero-highlight">an Administrator</span>',
           heroSubtitle:
             "An objective, hands-on field evaluation conducted in an isolated Salesforce Developer Edition environment—examining both sides of the coin: onboarding & UX/DX friction points alongside enterprise-grade sub-agent governance, atomic metadata validation, and least-privilege security.",
           metricTotal: "Audit Items Documented",
@@ -820,6 +861,11 @@
             "Founder, CTO & AI / Salesforce Solutions Lead · FLUXUS Engenharia de Inteligência Operacional · PSM I",
           leadBio:
             "20+ years in operational leadership, Agile delivery, CRM architecture, and AI governance—bridging enterprise security standards with intuitive Front-End UX/DX.",
+          closingNoteTag: "FINAL PERSPECTIVE & APPRECIATION",
+          closingNoteP1:
+            '"I genuinely enjoyed exploring Scopien from the inside out and was impressed by its real-world performance once connected. As anyone who has built or led complex operations knows, it is always far easier to point out areas for improvement from the sidelines than to architect and execute what your team is building."',
+          closingNoteP2:
+            '"My observations here come purely from a place of respect and collaboration - thank you, Farah and the entire Scopien team, for the opportunity and early access to test the platform hands-on."',
           modalCol1: "1. What Happened (Current State)",
           modalCol2: "2. Fluxus Expectation (Expected State)",
           modalCol3: "3. Pain Solution & Business Impact",
@@ -836,7 +882,7 @@
           heroBadge:
             "AUDITORIA TÉCNICA & UX/DX · PREPARADA PARA FARAH BASHIR & EQUIPE",
           heroTitle:
-            'Avaliando a Scopien Sob a Ótica de um <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-500">Administrador Salesforce</span>',
+            'Avaliando o Scopien Sob<br />a Ótica de <span class="hero-highlight">um Administrador</span>',
           heroSubtitle:
             "Uma avaliação prática e imparcial conduzida em ambiente isolado Salesforce Developer Edition — examinando os dois lados da moeda: atritos de onboarding e UX/DX ao lado da governança de sub-agentes, validação atômica de metadados e segurança de menor privilégio.",
           metricTotal: "Itens Auditados no Backlog",
@@ -886,6 +932,11 @@
             "Founder, CTO & AI / Salesforce Solutions Lead · FLUXUS Engenharia de Inteligência Operacional · PSM I",
           leadBio:
             "Mais de 20 anos em liderança operacional, entrega Ágil, arquitetura CRM e governança de IA — unindo padrões corporativos de segurança a uma UX/DX intuitiva.",
+          closingNoteTag: "CONSIDERAÇÃO FINAL & AGRADECIMENTO",
+          closingNoteP1:
+            '"Gostei muito de explorar o Scopien por dentro e fiquei impressionado com sua performance real após conectado. Como qualquer pessoa que já construiu ou liderou operações complexas sabe, é sempre muito mais fácil apontar oportunidades de melhoria de fora do que arquitetar e executar aquilo que a equipe de vocês está construindo."',
+          closingNoteP2:
+            '"Minhas observações aqui partem puramente de um lugar de respeito e colaboração - muito obrigado, Farah e toda a equipe Scopien, pela oportunidade e pelo acesso antecipado para testar a plataforma na prática."',
           modalCol1: "1. O Que Aconteceu (Estado Atual)",
           modalCol2: "2. Expectativa Fluxus (Estado Esperado)",
           modalCol3: "3. Solução da Dor & Impacto no Negócio",
@@ -1373,7 +1424,6 @@
         if (e.target.id === "scp-modal") closeModal();
       });
 
-      // Initialize in English for Farah Bashir presentation
       setLanguage("en");
     </script>
   </body>

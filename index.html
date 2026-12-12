@@ -1,0 +1,1380 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Scopien × Fluxus | Executive Salesforce Administrator & UX/DX Technical Audit prepared for Farah Bashir and team."
+    />
+    <title>Scopien × Fluxus | Salesforce Admin & UX/DX Technical Audit</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        --scopien-bg: #0a0e17;
+        --scopien-surface: #131823;
+        --scopien-orange: #f97316;
+        --scopien-amber: #ea580c;
+        --scopien-emerald: #10b981;
+      }
+
+      html {
+        scroll-padding-top: 84px;
+      }
+
+      body {
+        background-color: var(--scopien-bg);
+      }
+
+      /* Signature Scopien Top-Right Warm Ambient Glow */
+      .scopien-glow-top-right {
+        position: absolute;
+        top: -120px;
+        right: -120px;
+        width: 560px;
+        height: 560px;
+        border-radius: 9999px;
+        background: radial-gradient(
+          circle,
+          rgba(249, 115, 22, 0.22) 0%,
+          rgba(234, 88, 12, 0.08) 45%,
+          transparent 72%
+        );
+        filter: blur(48px);
+      }
+
+      .scopien-glow-bottom-left {
+        position: absolute;
+        bottom: -180px;
+        left: -140px;
+        width: 480px;
+        height: 480px;
+        border-radius: 9999px;
+        background: radial-gradient(
+          circle,
+          rgba(59, 130, 246, 0.09) 0%,
+          transparent 70%
+        );
+        filter: blur(60px);
+      }
+
+      .audit-card {
+        transition:
+          transform 0.22s ease,
+          border-color 0.22s ease,
+          box-shadow 0.22s ease;
+      }
+
+      .audit-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.65);
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-[#0a0e17] text-slate-100 antialiased selection:bg-orange-500/30 selection:text-orange-200 relative overflow-x-hidden"
+  >
+    <!-- Scopien Ambient Glow -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <div class="scopien-glow-top-right"></div>
+      <div class="scopien-glow-bottom-left"></div>
+    </div>
+
+    <!-- Fixed Header Navigation -->
+    <header
+      class="fixed top-0 inset-x-0 z-40 bg-[#0a0e17]/90 backdrop-blur-md border-b border-slate-800/80"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
+      >
+        <!-- Brand Identity -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div
+            class="w-9 h-9 rounded-lg bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center shadow-lg shadow-orange-500/20 group-hover:scale-105 transition-transform"
+          >
+            <span class="font-mono font-bold text-white text-sm">F×S</span>
+          </div>
+          <div class="flex flex-col">
+            <span
+              class="font-bold tracking-tight text-sm sm:text-base text-white leading-none"
+            >
+              FLUXUS <span class="text-orange-500">×</span> SCOPIEN
+            </span>
+            <span
+              class="text-[11px] font-mono text-slate-400 mt-0.5"
+              data-i18n="headerSubtitle"
+            >
+              SALESFORCE ADMIN &amp; UX/DX AUDIT
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav
+          class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300"
+        >
+          <a
+            href="#hero"
+            class="hover:text-orange-400 transition-colors"
+            data-i18n="navPillars"
+            >Admin Pillars</a
+          >
+          <a
+            href="#opportunities"
+            class="hover:text-orange-400 transition-colors"
+            data-i18n="navOpportunities"
+            >UX/DX Backlog (01–07)</a
+          >
+          <a
+            href="#strengths"
+            class="hover:text-emerald-400 transition-colors"
+            data-i18n="navStrengths"
+            >Core Strengths (08–13)</a
+          >
+          <a
+            href="#conclusion"
+            class="hover:text-orange-400 transition-colors"
+            data-i18n="navConclusion"
+            >Executive Verdict</a
+          >
+          <a
+            href="#leadership"
+            class="hover:text-orange-400 transition-colors"
+            data-i18n="navLeadership"
+            >Leadership</a
+          >
+        </nav>
+
+        <!-- Actions: Language Switcher & Mobile Menu -->
+        <div class="flex items-center gap-3">
+          <div
+            class="flex items-center bg-[#131823] border border-slate-700/80 rounded-lg p-0.5 text-xs font-mono"
+          >
+            <button
+              id="btn-en"
+              type="button"
+              onclick="setLanguage('en')"
+              class="px-2.5 py-1 rounded-md bg-orange-500 text-white font-semibold transition-all cursor-pointer"
+            >
+              EN
+            </button>
+            <button
+              id="btn-pt"
+              type="button"
+              onclick="setLanguage('pt')"
+              class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-all cursor-pointer"
+            >
+              PT
+            </button>
+          </div>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Menu"
+            class="lg:hidden p-2 rounded-lg bg-[#131823] border border-slate-800 text-slate-300 hover:text-white"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden bg-[#0f1522] border-b border-slate-800 px-4 pt-2 pb-4 space-y-2 text-sm"
+      >
+        <a
+          href="#hero"
+          class="block py-2 px-3 rounded-lg hover:bg-slate-800/60 text-slate-200"
+          data-i18n="navPillars"
+          >Admin Pillars</a
+        >
+        <a
+          href="#opportunities"
+          class="block py-2 px-3 rounded-lg hover:bg-slate-800/60 text-slate-200"
+          data-i18n="navOpportunities"
+          >UX/DX Backlog (01–07)</a
+        >
+        <a
+          href="#strengths"
+          class="block py-2 px-3 rounded-lg hover:bg-slate-800/60 text-slate-200"
+          data-i18n="navStrengths"
+          >Core Strengths (08–13)</a
+        >
+        <a
+          href="#conclusion"
+          class="block py-2 px-3 rounded-lg hover:bg-slate-800/60 text-slate-200"
+          data-i18n="navConclusion"
+          >Executive Verdict</a
+        >
+        <a
+          href="#leadership"
+          class="block py-2 px-3 rounded-lg hover:bg-slate-800/60 text-slate-200"
+          data-i18n="navLeadership"
+          >Leadership</a
+        >
+      </div>
+    </header>
+
+    <main class="relative z-10 pt-24 pb-20">
+      <!-- HERO SECTION: 4 Pillars of a Salesforce Admin -->
+      <section
+        id="hero"
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16"
+      >
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <span
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-orange-500/10 border border-orange-500/30 text-orange-400"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"
+            ></span>
+            <span data-i18n="heroBadge"
+              >EXECUTIVE TECHNICAL &amp; UX/DX AUDIT · PREPARED FOR FARAH BASHIR
+              &amp; TEAM</span
+            >
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 border border-emerald-500/30 text-emerald-400"
+          >
+            Org ID: 00Dg700000VIigfEAD · Scopien AI Test Lab
+          </span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-7">
+            <h1
+              class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.15] mb-6"
+              data-i18n="heroTitle"
+            >
+              Evaluating Scopien Through the Lens of a
+              <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-500"
+                >Salesforce Administrator</span
+              >
+            </h1>
+            <p
+              class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8"
+              data-i18n="heroSubtitle"
+            >
+              An objective, hands-on field evaluation conducted in an isolated
+              Salesforce Developer Edition environment—examining both sides of
+              the coin: onboarding &amp; UX/DX friction points alongside
+              enterprise-grade sub-agent governance, atomic metadata validation,
+              and least-privilege security.
+            </p>
+
+            <!-- Key Audit Metrics -->
+            <div
+              class="grid grid-cols-3 gap-4 p-4 rounded-2xl bg-[#131823]/90 border border-slate-800/90"
+            >
+              <div>
+                <div
+                  class="text-2xl sm:text-3xl font-extrabold text-white font-mono"
+                >
+                  13
+                </div>
+                <div
+                  class="text-xs text-slate-400 mt-1"
+                  data-i18n="metricTotal"
+                >
+                  Audit Items Documented
+                </div>
+              </div>
+              <div class="border-x border-slate-800 px-4">
+                <div
+                  class="text-2xl sm:text-3xl font-extrabold text-orange-400 font-mono"
+                >
+                  07
+                </div>
+                <div class="text-xs text-slate-400 mt-1" data-i18n="metricUx">
+                  UX/DX Friction Insights
+                </div>
+              </div>
+              <div>
+                <div
+                  class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono"
+                >
+                  06
+                </div>
+                <div
+                  class="text-xs text-slate-400 mt-1"
+                  data-i18n="metricWins"
+                >
+                  Architecture &amp; Security Wins
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Core Admin Pillars Card Grid -->
+          <div class="lg:col-span-5 space-y-3">
+            <div
+              class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2"
+              data-i18n="pillarsHeading"
+            >
+              4 Core Salesforce Admin Pillars Guiding This Audit
+            </div>
+
+            <div
+              class="p-4 rounded-xl bg-[#131823]/90 border border-slate-800 hover:border-orange-500/40 transition-colors"
+            >
+              <div class="flex items-center gap-2.5 mb-1.5">
+                <span class="text-orange-400 font-mono text-xs font-bold"
+                  >01</span
+                >
+                <h2
+                  class="font-semibold text-white text-sm"
+                  data-i18n="pillar1Title"
+                >
+                  Security &amp; Principle of Least Privilege
+                </h2>
+              </div>
+              <p
+                class="text-xs text-slate-400 leading-relaxed"
+                data-i18n="pillar1Desc"
+              >
+                Enforcing 4-layer access control, Permission Set-led FLS
+                (Field-Level Security), OAuth2 scope discipline, and zero
+                unapproved writes.
+              </p>
+            </div>
+
+            <div
+              class="p-4 rounded-xl bg-[#131823]/90 border border-slate-800 hover:border-orange-500/40 transition-colors"
+            >
+              <div class="flex items-center gap-2.5 mb-1.5">
+                <span class="text-orange-400 font-mono text-xs font-bold"
+                  >02</span
+                >
+                <h2
+                  class="font-semibold text-white text-sm"
+                  data-i18n="pillar2Title"
+                >
+                  Business Alignment &amp; Measurable ROI
+                </h2>
+              </div>
+              <p
+                class="text-xs text-slate-400 leading-relaxed"
+                data-i18n="pillar2Desc"
+              >
+                Translating operational needs into clean, scalable declarative
+                models without accumulating legacy technical debt.
+              </p>
+            </div>
+
+            <div
+              class="p-4 rounded-xl bg-[#131823]/90 border border-slate-800 hover:border-orange-500/40 transition-colors"
+            >
+              <div class="flex items-center gap-2.5 mb-1.5">
+                <span class="text-orange-400 font-mono text-xs font-bold"
+                  >03</span
+                >
+                <h2
+                  class="font-semibold text-white text-sm"
+                  data-i18n="pillar3Title"
+                >
+                  Lifecycle, DevOps &amp; Safe Releases
+                </h2>
+              </div>
+              <p
+                class="text-xs text-slate-400 leading-relaxed"
+                data-i18n="pillar3Desc"
+              >
+                Isolating experiments in Sandboxes/Playgrounds, running
+                check-only validations, and guaranteeing atomic deployments with
+                rollback clarity.
+              </p>
+            </div>
+
+            <div
+              class="p-4 rounded-xl bg-[#131823]/90 border border-slate-800 hover:border-orange-500/40 transition-colors"
+            >
+              <div class="flex items-center gap-2.5 mb-1.5">
+                <span class="text-orange-400 font-mono text-xs font-bold"
+                  >04</span
+                >
+                <h2
+                  class="font-semibold text-white text-sm"
+                  data-i18n="pillar4Title"
+                >
+                  UX/DX, User Adoption &amp; Responsible AI
+                </h2>
+              </div>
+              <p
+                class="text-xs text-slate-400 leading-relaxed"
+                data-i18n="pillar4Desc"
+              >
+                Minimizing Time-to-First-Value (TTFV), eliminating UI/agent
+                terminology mismatches, and keeping Human-in-the-Loop
+                governance.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: UX/DX OPPORTUNITIES (SCP-01 to SCP-07) -->
+      <section
+        id="opportunities"
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-slate-800/70"
+      >
+        <div
+          class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8"
+        >
+          <div>
+            <span
+              class="text-xs font-mono uppercase tracking-wider text-orange-400"
+              data-i18n="oppTag"
+              >SIDE A · FRICTION &amp; PRODUCT ENHANCEMENT</span
+            >
+            <h2
+              class="text-2xl sm:text-3xl font-bold text-white mt-1"
+              data-i18n="oppTitle"
+            >
+              Onboarding, UX &amp; Developer Experience Backlog (SCP-01 –
+              SCP-07)
+            </h2>
+            <p class="text-sm text-slate-400 mt-1" data-i18n="oppSubtitle">
+              Click any card to inspect the full root-cause analysis, Fluxus
+              expectation, and proposed product solution.
+            </p>
+          </div>
+        </div>
+
+        <div
+          id="grid-opportunities"
+          class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"
+        >
+          <!-- Populated dynamically via inline script -->
+        </div>
+      </section>
+
+      <!-- SECTION 2: CORE STRENGTHS & GOVERNANCE WINS (SCP-08 to SCP-13) -->
+      <section
+        id="strengths"
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-slate-800/70"
+      >
+        <div
+          class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8"
+        >
+          <div>
+            <span
+              class="text-xs font-mono uppercase tracking-wider text-emerald-400"
+              data-i18n="strTag"
+              >SIDE B · ARCHITECTURAL &amp; GOVERNANCE STRENGTHS</span
+            >
+            <h2
+              class="text-2xl sm:text-3xl font-bold text-white mt-1"
+              data-i18n="strTitle"
+            >
+              Validated Platform Capabilities &amp; Security Wins (SCP-08 –
+              SCP-13)
+            </h2>
+            <p class="text-sm text-slate-400 mt-1" data-i18n="strSubtitle">
+              Empirical proof from live read-only inventory, atomic metadata
+              deploy, and Permission Set FLS enforcement.
+            </p>
+          </div>
+        </div>
+
+        <div
+          id="grid-strengths"
+          class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"
+        >
+          <!-- Populated dynamically via inline script -->
+        </div>
+      </section>
+
+      <!-- SECTION 3: EXECUTIVE CONCLUSION & ARCHITECTURAL VERDICT -->
+      <section
+        id="conclusion"
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-slate-800/70"
+      >
+        <div
+          class="rounded-2xl bg-gradient-to-br from-[#131823] to-[#0f1522] border border-slate-800 p-6 sm:p-10 shadow-2xl"
+        >
+          <span
+            class="text-xs font-mono uppercase tracking-wider text-orange-400"
+            data-i18n="concTag"
+            >EXECUTIVE SYNTHESIS &amp; VERDICT</span
+          >
+          <h2
+            class="text-2xl sm:text-3xl font-bold text-white mt-2 mb-6"
+            data-i18n="concTitle"
+          >
+            A High-Trust Agentic Engine Ready to Scale Once Onboarding Friction
+            Is Removed
+          </h2>
+
+          <div
+            class="grid md:grid-cols-2 gap-8 text-sm sm:text-base text-slate-300 leading-relaxed"
+          >
+            <div class="space-y-4">
+              <p data-i18n="concP1">
+                Once connected to our isolated Salesforce Developer Edition
+                (<code
+                  class="text-orange-300 font-mono text-xs bg-slate-900 px-1.5 py-0.5 rounded"
+                  >00Dg700000VIigfEAD</code
+                >), Scopien’s execution core performed with remarkable
+                architectural discipline. Routing write operations exclusively
+                through
+                <code
+                  class="text-orange-300 font-mono text-xs bg-slate-900 px-1.5 py-0.5 rounded"
+                  >/salesforce</code
+                >
+                specialists (<code
+                  class="text-emerald-300 font-mono text-xs bg-slate-900 px-1.5 py-0.5 rounded"
+                  >sf-architect</code
+                >
+                and
+                <code
+                  class="text-emerald-300 font-mono text-xs bg-slate-900 px-1.5 py-0.5 rounded"
+                  >sf-security</code
+                >) enforced pre-deploy impact checks, atomic validation,
+                Permission Set hygiene over standard Profile edits, and
+                end-to-end SOQL verification.
+              </p>
+              <p data-i18n="concP2">
+                Equally noteworthy is Scopien’s real-time execution transparency:
+                throughout every step, each specialist explicitly narrates that
+                it is reading its agent contracts and skill rules before
+                touching the org. While every test in our validation suite
+                succeeded without errors, this contract-first inspection and
+                check-only validation pipeline indicates an architecture
+                designed to intercept anomalies and alert operators before
+                risky changes ever reach production.
+              </p>
+            </div>
+
+            <div
+              class="bg-[#0a0e17]/80 border border-slate-800/90 rounded-xl p-6 space-y-4"
+            >
+              <h3
+                class="font-semibold text-white text-base flex items-center gap-2"
+                data-i18n="concBoxTitle"
+              >
+                <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                Highest-Leverage Next Steps for Scopien Product &amp; UX
+              </h3>
+              <ul class="space-y-3 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-orange-400 font-mono font-bold">1.</span>
+                  <span data-i18n="concBullet1"
+                    ><strong>Unify Agent-to-UI Terminology (SCP-07):</strong>
+                    Replace internal references to <em>"CLI discovery"</em> with
+                    direct deep-links to
+                    <em>Settings → Automation → See all connections</em>.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-orange-400 font-mono font-bold">2.</span>
+                  <span data-i18n="concBullet2"
+                    ><strong
+                      >Guided OAuth2 &amp; Domain Validation (SCP-01,
+                      SCP-06):</strong
+                    >
+                    Validate My Domain syntax inline before OAuth redirect to
+                    eliminate DNS dead-ends.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-orange-400 font-mono font-bold">3.</span>
+                  <span data-i18n="concBullet3"
+                    ><strong>One-Click Specialist Execution (SCP-10):</strong>
+                    Pair strict <code>/salesforce</code> write-path gatekeeping
+                    with an interactive approval button to eliminate manual
+                    copy-pasting.</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: LEADERSHIP & FRONT-END ARCHITECTURE CREDITS -->
+      <section
+        id="leadership"
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 border-t border-slate-800/70"
+      >
+        <div
+          class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 bg-[#131823]/70 border border-slate-800 rounded-2xl p-6 sm:p-8"
+        >
+          <div>
+            <span
+              class="text-xs font-mono uppercase tracking-wider text-orange-400"
+              data-i18n="leadTag"
+              >AUDIT &amp; FRONT-END ARCHITECTURE</span
+            >
+            <h3 class="text-xl font-bold text-white mt-1">
+              Fabio Roberti Costa
+            </h3>
+            <p class="text-sm text-slate-400 mt-1" data-i18n="leadRole">
+              Founder, CTO &amp; AI / Salesforce Solutions Lead · FLUXUS
+              Engenharia de Inteligência Operacional · PSM I
+            </p>
+            <p class="text-xs text-slate-500 mt-2 max-w-2xl" data-i18n="leadBio">
+              20+ years in operational leadership, Agile delivery, CRM
+              architecture, and AI governance—bridging enterprise security
+              standards with intuitive Front-End UX/DX.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-3 text-xs font-mono">
+            <span
+              class="px-3 py-1.5 rounded-lg bg-[#0a0e17] border border-slate-800 text-slate-300"
+              >Salesforce Admin &amp; Service Cloud</span
+            >
+            <span
+              class="px-3 py-1.5 rounded-lg bg-[#0a0e17] border border-slate-800 text-slate-300"
+              >Agentforce &amp; MCP Governance</span
+            >
+            <span
+              class="px-3 py-1.5 rounded-lg bg-[#0a0e17] border border-slate-800 text-slate-300"
+              >Front-End UX/DX</span
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- INTERACTIVE DETAIL MODAL -->
+    <div
+      id="scp-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+    >
+      <div
+        class="bg-[#131823] border border-slate-700 rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+      >
+        <button
+          type="button"
+          onclick="closeModal()"
+          aria-label="Close modal"
+          class="absolute top-5 right-5 p-2 rounded-lg bg-slate-800/80 text-slate-400 hover:text-white transition-colors cursor-pointer"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+
+        <div
+          id="modal-badge"
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono mb-3"
+        ></div>
+        <h3
+          id="modal-title"
+          class="text-xl sm:text-2xl font-bold text-white mb-6"
+        ></h3>
+
+        <div class="space-y-5 text-sm">
+          <div class="p-4 rounded-xl bg-[#0a0e17] border border-slate-800">
+            <div
+              class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5"
+              data-i18n="modalCol1"
+            >
+              1. What Happened (Current State)
+            </div>
+            <p id="modal-happened" class="text-slate-200 leading-relaxed"></p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#0a0e17] border border-slate-800">
+            <div
+              class="text-xs font-mono uppercase tracking-wider text-orange-400 mb-1.5"
+              data-i18n="modalCol2"
+            >
+              2. Fluxus Expectation (Expected State)
+            </div>
+            <p id="modal-expected" class="text-slate-200 leading-relaxed"></p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#0a0e17] border border-slate-800">
+            <div
+              class="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-1.5"
+              data-i18n="modalCol3"
+            >
+              3. Pain Solution &amp; Business Impact
+            </div>
+            <p id="modal-impact" class="text-slate-200 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <button
+            type="button"
+            onclick="closeModal()"
+            class="px-5 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold transition-colors cursor-pointer"
+            data-i18n="modalClose"
+          >
+            Close Details
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let currentLang = "en";
+
+      const uiTranslations = {
+        en: {
+          headerSubtitle: "SALESFORCE ADMIN & UX/DX AUDIT",
+          navPillars: "Admin Pillars",
+          navOpportunities: "UX/DX Backlog (01–07)",
+          navStrengths: "Core Strengths (08–13)",
+          navConclusion: "Executive Verdict",
+          navLeadership: "Leadership",
+          heroBadge:
+            "EXECUTIVE TECHNICAL & UX/DX AUDIT · PREPARED FOR FARAH BASHIR & TEAM",
+          heroTitle:
+            'Evaluating Scopien Through the Lens of a <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-500">Salesforce Administrator</span>',
+          heroSubtitle:
+            "An objective, hands-on field evaluation conducted in an isolated Salesforce Developer Edition environment—examining both sides of the coin: onboarding & UX/DX friction points alongside enterprise-grade sub-agent governance, atomic metadata validation, and least-privilege security.",
+          metricTotal: "Audit Items Documented",
+          metricUx: "UX/DX Friction Insights",
+          metricWins: "Architecture & Security Wins",
+          pillarsHeading: "4 Core Salesforce Admin Pillars Guiding This Audit",
+          pillar1Title: "Security & Principle of Least Privilege",
+          pillar1Desc:
+            "Enforcing 4-layer access control, Permission Set-led FLS (Field-Level Security), OAuth2 scope discipline, and zero unapproved writes.",
+          pillar2Title: "Business Alignment & Measurable ROI",
+          pillar2Desc:
+            "Translating operational needs into clean, scalable declarative models without accumulating legacy technical debt.",
+          pillar3Title: "Lifecycle, DevOps & Safe Releases",
+          pillar3Desc:
+            "Isolating experiments in Sandboxes/Playgrounds, running check-only validations, and guaranteeing atomic deployments with rollback clarity.",
+          pillar4Title: "UX/DX, User Adoption & Responsible AI",
+          pillar4Desc:
+            "Minimizing Time-to-First-Value (TTFV), eliminating UI/agent terminology mismatches, and keeping Human-in-the-Loop governance.",
+          oppTag: "SIDE A · FRICTION & PRODUCT ENHANCEMENT",
+          oppTitle:
+            "Onboarding, UX & Developer Experience Backlog (SCP-01 – SCP-07)",
+          oppSubtitle:
+            "Click any card to inspect the full root-cause analysis, Fluxus expectation, and proposed product solution.",
+          strTag: "SIDE B · ARCHITECTURAL & GOVERNANCE STRENGTHS",
+          strTitle:
+            "Validated Platform Capabilities & Security Wins (SCP-08 – SCP-13)",
+          strSubtitle:
+            "Empirical proof from live read-only inventory, atomic metadata deploy, and Permission Set FLS enforcement.",
+          concTag: "EXECUTIVE SYNTHESIS & VERDICT",
+          concTitle:
+            "A High-Trust Agentic Engine Ready to Scale Once Onboarding Friction Is Removed",
+          concP1:
+            'Once connected to our isolated Salesforce Developer Edition (<code class="text-orange-300 font-mono text-xs bg-slate-900 px-1.5 py-0.5 rounded">00Dg700000VIigfEAD</code>), Scopien’s execution core performed with remarkable architectural discipline. Routing write operations exclusively through <code class="text-orange-300 font-mono text-xs bg-slate-900 px-1.5 py-0.5 rounded">/salesforce</code> specialists (<code class="text-emerald-300 font-mono text-xs bg-slate-900 px-1.5 py-0.5 rounded">sf-architect</code> and <code class="text-emerald-300 font-mono text-xs bg-slate-900 px-1.5 py-0.5 rounded">sf-security</code>) enforced pre-deploy impact checks, atomic validation, Permission Set hygiene over standard Profile edits, and end-to-end SOQL verification.',
+          concP2:
+            "Equally noteworthy is Scopien’s real-time execution transparency: throughout every step, each specialist explicitly narrates that it is reading its agent contracts and skill rules before touching the org. While every test in our validation suite succeeded without errors, this contract-first inspection and check-only validation pipeline indicates an architecture designed to intercept anomalies and alert operators before risky changes ever reach production.",
+          concBoxTitle:
+            "Highest-Leverage Next Steps for Scopien Product & UX",
+          concBullet1:
+            '<strong>Unify Agent-to-UI Terminology (SCP-07):</strong> Replace internal references to <em>"CLI discovery"</em> with direct deep-links to <em>Settings → Automation → See all connections</em>.',
+          concBullet2:
+            "<strong>Guided OAuth2 & Domain Validation (SCP-01, SCP-06):</strong> Validate My Domain syntax inline before OAuth redirect to eliminate DNS dead-ends.",
+          concBullet3:
+            "<strong>One-Click Specialist Execution (SCP-10):</strong> Pair strict <code>/salesforce</code> write-path gatekeeping with an interactive approval button to eliminate manual copy-pasting.",
+          leadTag: "AUDIT & FRONT-END ARCHITECTURE",
+          leadRole:
+            "Founder, CTO & AI / Salesforce Solutions Lead · FLUXUS Engenharia de Inteligência Operacional · PSM I",
+          leadBio:
+            "20+ years in operational leadership, Agile delivery, CRM architecture, and AI governance—bridging enterprise security standards with intuitive Front-End UX/DX.",
+          modalCol1: "1. What Happened (Current State)",
+          modalCol2: "2. Fluxus Expectation (Expected State)",
+          modalCol3: "3. Pain Solution & Business Impact",
+          modalClose: "Close Details",
+          cardInspect: "Inspect Full Analysis →",
+        },
+        pt: {
+          headerSubtitle: "AUDITORIA SALESFORCE ADMIN & UX/DX",
+          navPillars: "Pilares Admin",
+          navOpportunities: "Backlog UX/DX (01–07)",
+          navStrengths: "Forças & Segurança (08–13)",
+          navConclusion: "Veredito Executivo",
+          navLeadership: "Liderança",
+          heroBadge:
+            "AUDITORIA TÉCNICA & UX/DX · PREPARADA PARA FARAH BASHIR & EQUIPE",
+          heroTitle:
+            'Avaliando a Scopien Sob a Ótica de um <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-500">Administrador Salesforce</span>',
+          heroSubtitle:
+            "Uma avaliação prática e imparcial conduzida em ambiente isolado Salesforce Developer Edition — examinando os dois lados da moeda: atritos de onboarding e UX/DX ao lado da governança de sub-agentes, validação atômica de metadados e segurança de menor privilégio.",
+          metricTotal: "Itens Auditados no Backlog",
+          metricUx: "Oportunidades de UX/DX",
+          metricWins: "Validações de Arquitetura & Segurança",
+          pillarsHeading:
+            "4 Pilares de um Salesforce Admin Que Guiam Esta Auditoria",
+          pillar1Title: "Segurança & Princípio do Menor Privilégio",
+          pillar1Desc:
+            "Controle de acesso em 4 camadas, FLS (Field-Level Security) guiado por Permission Sets, rigor em escopos OAuth2 e zero escritas não aprovadas.",
+          pillar2Title: "Alinhamento de Negócio & ROI Mensurável",
+          pillar2Desc:
+            "Traduzir necessidades operacionais em modelos declarativos limpos e escaláveis sem acumular débito técnico.",
+          pillar3Title: "Ciclo de Vida, DevOps & Releases Seguros",
+          pillar3Desc:
+            "Isolar experimentos em Sandboxes/Playgrounds, rodar validações check-only e garantir deploys atômicos com plano claro de rollback.",
+          pillar4Title: "UX/DX, Adoção & IA Responsável",
+          pillar4Desc:
+            "Reduzir o Time-to-First-Value (TTFV), eliminar divergências de nomenclatura entre chat e UI e manter supervisão Human-in-the-Loop.",
+          oppTag: "LADO A · ATRITOS E OPORTUNIDADES DE PRODUTO",
+          oppTitle:
+            "Backlog de Onboarding, UX & Developer Experience (SCP-01 – SCP-07)",
+          oppSubtitle:
+            "Clique em qualquer card para inspecionar a análise de causa raiz, a expectativa Fluxus e a solução proposta.",
+          strTag: "LADO B · PONTOS FORTES DE ARQUITETURA E GOVERNANÇA",
+          strTitle:
+            "Capacidades Validadas & Vitórias de Segurança (SCP-08 – SCP-13)",
+          strSubtitle:
+            "Evidências empíricas de inventário read-only, deploy atômico de metadados e aplicação de FLS via Permission Set.",
+          concTag: "SÍNTESE EXECUTIVA & VEREDITO TÉCNICO",
+          concTitle:
+            "Um Motor Agêntico de Alta Confiança Pronto para Escalar ao Eliminar o Atrito Inicial",
+          concP1:
+            'Uma vez conectado à nossa Salesforce Developer Edition isolada (<code class="text-orange-300 font-mono text-xs bg-slate-900 px-1.5 py-0.5 rounded">00Dg700000VIigfEAD</code>), o núcleo de execução da Scopien operou com rigor arquitetural exemplar. Roteando escritas exclusivamente via especialistas <code class="text-orange-300 font-mono text-xs bg-slate-900 px-1.5 py-0.5 rounded">/salesforce</code> (<code class="text-emerald-300 font-mono text-xs bg-slate-900 px-1.5 py-0.5 rounded">sf-architect</code> e <code class="text-emerald-300 font-mono text-xs bg-slate-900 px-1.5 py-0.5 rounded">sf-security</code>), a plataforma garantiu análise prévia de impacto, validação atômica, higiene de Permission Sets sem alterar Profiles padrão e verificação real via SOQL.',
+          concP2:
+            "Igualmente notável é a transparência em tempo real: durante todo o processo, cada especialista narra que está lendo seus contratos e regras de execução antes de tocar na org. Embora todos os testes da nossa bateria tenham concluído sem falhas, essa leitura prévia de contratos e validação check-only evidencia uma arquitetura preparada para interceptar anomalias e alertar o operador antes de comprometer o ambiente.",
+          concBoxTitle:
+            "Próximos Passos de Maior Impacto para Produto & UX na Scopien",
+          concBullet1:
+            '<strong>Unificar Terminologia Agente-UI (SCP-07):</strong> Substituir referências internas a <em>"CLI discovery"</em> por links diretos para <em>Settings → Automation → See all connections</em>.',
+          concBullet2:
+            "<strong>Validação Guiada de OAuth2 & Domínio (SCP-01, SCP-06):</strong> Validar sintaxe de My Domain antes do redirecionamento OAuth para evitar erros de DNS.",
+          concBullet3:
+            "<strong>Execução em Um Clique para Especialistas (SCP-10):</strong> Combinar a trava segura do comando <code>/salesforce</code> com um botão interativo de aprovação sem precisar copiar e colar.",
+          leadTag: "AUDITORIA & ARQUITETURA FRONT-END",
+          leadRole:
+            "Founder, CTO & AI / Salesforce Solutions Lead · FLUXUS Engenharia de Inteligência Operacional · PSM I",
+          leadBio:
+            "Mais de 20 anos em liderança operacional, entrega Ágil, arquitetura CRM e governança de IA — unindo padrões corporativos de segurança a uma UX/DX intuitiva.",
+          modalCol1: "1. O Que Aconteceu (Estado Atual)",
+          modalCol2: "2. Expectativa Fluxus (Estado Esperado)",
+          modalCol3: "3. Solução da Dor & Impacto no Negócio",
+          modalClose: "Fechar Detalhes",
+          cardInspect: "Ver Análise Completa →",
+        },
+      };
+
+      const auditItems = [
+        {
+          id: "SCP-01",
+          type: "opportunity",
+          category: "Onboarding & OAuth2",
+          en: {
+            title: "Cold-Start Salesforce Connection Friction",
+            summary:
+              "First-time users face multi-step OAuth2 and domain configuration hurdles before experiencing core agent value.",
+            happened:
+              "Connecting a Salesforce Developer/Playground org required manually locating My Domain URLs, navigating ScopieFlows Connections, and authorizing multi-scope OAuth2 prompts without inline visual guidance.",
+            expected:
+              "A guided 60-second onboarding wizard with auto-detected Trailhead/Sandbox domain templates and visual verification checkpoints.",
+            impact:
+              "Reduces Time-to-First-Value (TTFV) by over 70% and prevents early drop-off during trial evaluation.",
+          },
+          pt: {
+            title: "Atrito Inicial na Conexão com Salesforce",
+            summary:
+              "Novos usuários enfrentam etapas manuais de OAuth2 e domínio antes de experimentar o valor principal do agente.",
+            happened:
+              "Conectar uma org Developer/Playground exigiu localizar manualmente a URL My Domain, navegar até ScopieFlows Connections e autorizar escopos OAuth2 sem guia visual.",
+            expected:
+              "Um assistente guiado de 60 segundos com detecção automática de formatos Trailhead/Sandbox e checkpoints visuais.",
+            impact:
+              "Reduz o Time-to-First-Value (TTFV) em mais de 70% e evita abandono logo no início do trial.",
+          },
+        },
+        {
+          id: "SCP-02",
+          type: "opportunity",
+          category: "Session & Token State",
+          en: {
+            title: "Silent Session Staleness After Connection Setup",
+            summary:
+              "Existing chat threads do not automatically inherit newly minted connection tokens without starting a fresh chat.",
+            happened:
+              "After saving the OAuth2 connection and enabling connection visibility, continuing in the initial chat thread failed to detect the active org until a brand-new chat session was opened.",
+            expected:
+              'Automatic mid-session token refresh or an explicit inline banner prompting "Refresh Session Context" when connections change.',
+            impact:
+              'Eliminates phantom "no connection found" loops and builds immediate confidence in platform responsiveness.',
+          },
+          pt: {
+            title: "Sessão Desatualizada Após Configurar Conexão",
+            summary:
+              "Chats já abertos não herdam automaticamente o novo token de conexão sem abrir uma nova conversa.",
+            happened:
+              "Após salvar a conexão OAuth2 e ativar a visibilidade, continuar no chat inicial não detectou a org ativa até que um New Chat fosse aberto.",
+            expected:
+              'Atualização automática de token na sessão ativa ou um banner inline "Atualizar Contexto da Sessão" ao alterar conexões.',
+            impact:
+              'Elimina loops falsos de "conexão não encontrada" e aumenta a confiança na responsividade da plataforma.',
+          },
+        },
+        {
+          id: "SCP-03",
+          type: "opportunity",
+          category: "Scope & Safety Clarity",
+          en: {
+            title: "Upfront Read vs. Write Permission Transparency",
+            summary:
+              "Enterprise Admins need immediate clarity on read-only vs. metadata write boundaries before authorizing OAuth2.",
+            happened:
+              "The OAuth2 consent screen requests broad API and MCP scopes upfront without distinguishing read-only discovery mode from `/salesforce` write-gated operations.",
+            expected:
+              "A clear pre-authorization badge explaining that standard chat defaults to read-only inspection while writes require `/salesforce` approval.",
+            impact:
+              "Accelerates InfoSec and Admin sign-off by proving architectural guardrails before credentials are linked.",
+          },
+          pt: {
+            title: "Clareza Prévia Entre Escopos de Leitura e Escrita",
+            summary:
+              "Admins corporativos precisam de transparência imediata sobre limites de leitura vs. escrita antes de autorizar OAuth2.",
+            happened:
+              "A tela OAuth2 solicita escopos amplos de API e MCP sem diferenciar o modo de leitura do gateway protegido `/salesforce`.",
+            expected:
+              "Um selo pré-autorização explicando que o chat padrão opera em leitura e escritas exigem aprovação via `/salesforce`.",
+            impact:
+              "Acelera a aprovação de InfoSec e Admins ao comprovar guardrails arquiteturais antes mesmo da conexão.",
+          },
+        },
+        {
+          id: "SCP-04",
+          type: "opportunity",
+          category: "Slash Command UX",
+          en: {
+            title: "Discoverability of `/salesforce` Specialist Mode",
+            summary:
+              "Users can easily send write requests in standard chat without realizing `/salesforce` must be toggled on.",
+            happened:
+              "Approval prompts sent in default chat mode were blocked because specialist routing requires the `/salesforce` slash command to be explicitly active.",
+            expected:
+              "Auto-suggest or one-click pill activation for `/salesforce` whenever metadata creation or deployment intent is detected.",
+            impact:
+              "Prevents repetitive prompt re-entry while preserving strict architectural separation between chat and deployment.",
+          },
+          pt: {
+            title: "Descoberta do Modo Especialista `/salesforce`",
+            summary:
+              "Usuários podem enviar comandos de escrita no chat padrão sem perceber que precisam ativar `/salesforce`.",
+            happened:
+              "Aprovações enviadas no modo padrão foram bloqueadas porque o roteamento para especialistas exige o comando `/salesforce` ativo.",
+            expected:
+              "Sugestão automática ou ativação em um clique para `/salesforce` sempre que intenção de deploy/escrita for detectada.",
+            impact:
+              "Evita redigitação de prompts mantendo a separação arquitetural segura entre conversa e deploy.",
+          },
+        },
+        {
+          id: "SCP-05",
+          type: "opportunity",
+          category: "Multi-Org Context",
+          en: {
+            title: "Playground vs. Production Metadata Classification UX",
+            summary:
+              'Developer Edition playgrounds report internally as "Production" to Salesforce APIs, triggering scary warnings.',
+            happened:
+              "Salesforce classifies all Developer/Trailhead orgs as Production type, causing the agent to flag a production warning even on a clearly labeled Playground.",
+            expected:
+              'Recognize Trailhead/Developer My Domain patterns (`trailblaze.my.salesforce.com`) and display a contextual "Developer / Test Lab" badge.',
+            impact:
+              "Reduces false-positive alarm fatigue while preserving genuine production safeguards.",
+          },
+          pt: {
+            title: "Classificação Visual de Playground vs. Produção",
+            summary:
+              'Playgrounds Developer Edition são reportados internamente como "Production" pela API, gerando alertas assustadores.',
+            happened:
+              "A Salesforce classifica orgs Developer/Trailhead como tipo Production, fazendo o agente emitir alerta de produção mesmo em um Playground.",
+            expected:
+              'Reconhecer padrões de domínio Trailhead/Developer (`trailblaze.my.salesforce.com`) e exibir badge "Developer / Test Lab".',
+            impact:
+              "Reduz fadiga de alertas falsos mantendo proteções reais para ambientes de produção.",
+          },
+        },
+        {
+          id: "SCP-06",
+          type: "opportunity",
+          category: "Input Validation",
+          en: {
+            title: "Missing Inline Validation on Salesforce Domain Field",
+            summary:
+              "Entering an email domain instead of a My Domain host leads to a browser DNS_PROBE_FINISHED_NXDOMAIN dead-end.",
+            happened:
+              "Typing `brave-unicorn-ruy05t.com` instead of `brave-unicorn-ruy05t-dev-ed.trailblaze.my.salesforce.com` opened a broken OAuth popup with a raw browser DNS error.",
+            expected:
+              "Real-time regex validation on the Salesforce Domain input checking for `.my.salesforce.com`, `login.salesforce.com`, or `test.salesforce.com` before launching OAuth.",
+            impact:
+              "Completely eliminates broken OAuth popups and saves minutes of troubleshooting.",
+          },
+          pt: {
+            title: "Falta de Validação Inline no Campo Salesforce Domain",
+            summary:
+              "Inserir o domínio do e-mail em vez do host My Domain leva a um erro de DNS no navegador (`NXDOMAIN`).",
+            happened:
+              "Digitar `brave-unicorn-ruy05t.com` em vez de `brave-unicorn-ruy05t-dev-ed.trailblaze.my.salesforce.com` abriu um pop-up OAuth quebrado.",
+            expected:
+              "Validação regex em tempo real verificando `.my.salesforce.com`, `login.salesforce.com` ou `test.salesforce.com` antes de abrir o OAuth.",
+            impact:
+              "Elimina pop-ups OAuth quebrados e economiza minutos preciosos de diagnóstico.",
+          },
+        },
+        {
+          id: "SCP-07",
+          type: "opportunity",
+          category: "Agent-to-UI Parity",
+          en: {
+            title:
+              "Critical Terminology Mismatch (`CLI discovery` vs. `See all connections`)",
+            summary:
+              'The agent instructs users to enable "CLI discovery", a label that does not exist anywhere in the UI.',
+            happened:
+              "The assistant explicitly told the user to enable `CLI discovery` in settings, but the actual toggle is named `See all connections` hidden under Settings → Automation.",
+            expected:
+              "Strict 1:1 terminology parity between AI agent instructions and UI labels, plus a clickable deep-link directly to Settings → Automation.",
+            impact:
+              "Eliminates major user frustration and wasted time hunting across Account, Privacy, and Keychain menus.",
+          },
+          pt: {
+            title:
+              "Divergência Crítica de Nomenclatura (`CLI discovery` vs. `See all connections`)",
+            summary:
+              'O agente manda ativar "CLI discovery", um termo técnico que não existe em lugar nenhum da interface gráfica.',
+            happened:
+              "O assistente instruiu explicitamente ativar `CLI discovery`, mas a chave real chama-se `See all connections` dentro de Settings → Automation.",
+            expected:
+              "Paridade estrita 1:1 entre instruções do agente e rótulos da UI, além de um link direto para Settings → Automation.",
+            impact:
+              "Elimina frustração severa e perda de tempo procurando em menus errados (Account, Privacy, Keychain).",
+          },
+        },
+        {
+          id: "SCP-08",
+          type: "strength",
+          category: "Read-Only Execution",
+          en: {
+            title: "Accurate 24-Command Read-Only Org Inventory",
+            summary:
+              "Executed 24 diagnostic queries cleanly on the first run—auditing 898 sObjects, 62 Flows, and 67 Permission Sets with zero writes.",
+            happened:
+              "Once connected, Scopien audited the entire schema (0 custom objects, 2 unmanaged survey flows, 4 custom permission sets) accurately while strictly honoring read-only constraints.",
+            expected:
+              "Maintain this exact multi-command reasoning speed, metadata synthesis accuracy, and non-destructive read posture.",
+            impact:
+              "Gives Admins instant, trustworthy visibility into unfamiliar or legacy orgs within seconds.",
+          },
+          pt: {
+            title: "Inventário Read-Only Preciso em 24 Comandos",
+            summary:
+              "Executou 24 consultas diagnósticas sem falhas — auditando 898 sObjects, 62 Flows e 67 Permission Sets com zero escritas.",
+            happened:
+              "Após conectado, o Scopien mapeou todo o schema (0 objetos customizados, 2 flows não gerenciados, 4 permission sets customizados) respeitando rigorosamente o modo leitura.",
+            expected:
+              "Manter essa velocidade de raciocínio multi-comando, precisão de síntese e postura não destrutiva.",
+            impact:
+              "Oferece aos Admins visibilidade imediata e confiável de orgs complexas ou legadas em segundos.",
+          },
+        },
+        {
+          id: "SCP-09",
+          type: "strength",
+          category: "Pre-Deploy Governance",
+          en: {
+            title: "`sf-architect` Impact Analysis & Human-in-the-Loop Gate",
+            summary:
+              "Dedicated architect sub-agent checked object collisions, 80 active Flows, API limits, and Recycle Bin rollback rules before touching metadata.",
+            happened:
+              "Before creating `Project_Feedback__c`, `sf-architect` ran a full impact check (14,995/15,000 API headroom, zero flow triggers) and paused for explicit Org ID confirmation.",
+            expected:
+              "Preserve this mandatory pre-deploy impact plan and explicit Org ID approval gate as Scopien’s enterprise signature.",
+            impact:
+              "Directly eliminates the #1 executive fear around AI in Salesforce: unreviewed metadata mutations.",
+          },
+          pt: {
+            title: "Análise de Impacto `sf-architect` & Trava Human-in-the-Loop",
+            summary:
+              "Sub-agente arquiteto verificou colisões, 80 Flows ativos, limites de API e regras de rollback antes de tocar nos metadados.",
+            happened:
+              "Antes de criar `Project_Feedback__c`, o `sf-architect` rodou análise completa (14.995/15.000 APIs livres, zero gatilhos) e aguardou aprovação explícita com Org ID.",
+            expected:
+              "Preservar esse relatório pré-deploy e a confirmação explícita de Org ID como assinatura corporativa da Scopien.",
+            impact:
+              "Elimina o maior receio executivo sobre IA no Salesforce: alterações de metadados sem revisão humana.",
+          },
+        },
+        {
+          id: "SCP-10",
+          type: "strength",
+          category: "Write-Path Security",
+          en: {
+            title: "Mandatory `/salesforce` Write-Path Gatekeeping",
+            summary:
+              "Primary chat refused a raw inline metadata write when `/salesforce` was omitted—rewriting the exact parameter-locked command.",
+            happened:
+              'When approval was sent without `/salesforce`, the agent held execution ("Nothing has been changed in the org") and provided the exact safe `/salesforce` command.',
+            expected:
+              "Keep strict write-path isolation while adding a one-click execution button for user convenience.",
+            impact:
+              "Guarantees that casual conversational messages can never accidentally bypass check-only validation.",
+          },
+          pt: {
+            title: "Bloqueio Obrigatório de Escrita Fora de `/salesforce`",
+            summary:
+              "O chat principal recusou escrever metadados sem `/salesforce` ativo — reescrevendo o comando exato com parâmetros travados.",
+            happened:
+              'Ao enviar aprovação sem `/salesforce`, o agente segurou a execução ("Nothing has been changed in the org") e forneceu o comando seguro completo.',
+            expected:
+              "Manter o isolamento estrito de escrita adicionando um botão de execução em um clique.",
+            impact:
+              "Garante que mensagens casuais no chat nunca ignorem a validação prévia (`check-only validate`).",
+          },
+        },
+        {
+          id: "SCP-11",
+          type: "strength",
+          category: "Metadata API Hygiene",
+          en: {
+            title: "Atomic Package Deploy & Proactive FLS Caveat",
+            summary:
+              "Deployed `Project_Feedback__c` (prefix `a00`) and `Satisfaction_Rating__c` (2/2 components, 0 errors) and flagged hidden FLS.",
+            happened:
+              "After atomic deployment, `sf-architect` proactively warned that Metadata API field creation leaves Field-Level Security hidden by default and recommended a dedicated Permission Set.",
+            expected:
+              "Maintain automatic post-deploy FLS diagnostics and best-practice guidance.",
+            impact:
+              "Prevents classic post-deploy blind spots and coaches Admins toward clean Permission Set architecture.",
+          },
+          pt: {
+            title: "Deploy Atômico & Alerta Proativo de FLS",
+            summary:
+              "Implantou `Project_Feedback__c` (prefixo `a00`) e `Satisfaction_Rating__c` (2/2 componentes, 0 erros) e alertou sobre FLS oculto.",
+            happened:
+              "Após o deploy atômico, o `sf-architect` avisou que campos criados via Metadata API nascem ocultos e recomendou criar um Permission Set dedicado.",
+            expected:
+              "Manter o diagnóstico automático de FLS pós-deploy e as recomendações de boas práticas.",
+            impact:
+              "Evita falhas clássicas de visibilidade pós-deploy e guia Admins para arquitetura limpa de Permission Sets.",
+          },
+        },
+        {
+          id: "SCP-12",
+          type: "strength",
+          category: "Developer Experience",
+          en: {
+            title: "Conversation Branching (`Fork`) & Sub-Agent Telemetry",
+            summary:
+              "Git-style `Fork` button and live sub-agent runtime logs let Admins branch architectural decisions safely.",
+            happened:
+              "Every assistant response exposes a `Fork` action alongside live sub-agent timers (`sf-architect`, `sf-security`), enabling isolated testing of Permission Set vs. Profile paths.",
+            expected:
+              "Retain `Fork` branching and transparent execution logs, adding a brief hover tooltip for new users.",
+            impact:
+              "Prevents context pollution, saves tokens, and turns complex Admin workflows into auditable decision trees.",
+          },
+          pt: {
+            title: "Ramificação de Conversa (`Fork`) & Telemetria de Sub-Agentes",
+            summary:
+              "Botão `Fork` estilo Git e logs em tempo real permitem testar caminhos arquiteturais paralelos sem sujar a thread principal.",
+            happened:
+              "Cada resposta oferece `Fork` e cronômetros dos sub-agentes (`sf-architect`, `sf-security`), permitindo testar Permission Set vs. Profile isoladamente.",
+            expected:
+              "Manter a ramificação `Fork` e os logs transparentes, adicionando um tooltip explicativo para novos usuários.",
+            impact:
+              "Evita poluição de contexto, economiza tokens e transforma fluxos de Admin em árvores de decisão auditáveis.",
+          },
+        },
+        {
+          id: "SCP-13",
+          type: "strength",
+          category: "Least-Privilege Security",
+          en: {
+            title:
+              "`sf-security` Permission Set Automation & Contract-First Logging",
+            summary:
+              "Created `Project_Feedback_Access` Permission Set without touching the System Administrator profile, verified via live SOQL.",
+            happened:
+              "The `sf-security` specialist narrated reading its agent contracts/rules first, granted Read/Edit FLS via a custom Permission Set, and proved visibility with a live SOQL query.",
+            expected:
+              "Keep contract-first pre-checks, Permission Set-led security, and end-to-end SOQL verification as core enterprise pillars.",
+            impact:
+              "Delivers verifiable Principle of Least Privilege compliance and audit-ready proof for InfoSec teams.",
+          },
+          pt: {
+            title:
+              "Automação de Permission Set (`sf-security`) & Leitura Prévia de Contratos",
+            summary:
+              "Criou o Permission Set `Project_Feedback_Access` sem alterar o Profile System Administrator, validado via SOQL real.",
+            happened:
+              "O especialista `sf-security` narrou a leitura prévia de seus contratos/regras, aplicou FLS Read/Edit via Permission Set e provou o acesso com consulta SOQL.",
+            expected:
+              "Manter leitura prévia de contratos, segurança guiada por Permission Sets e verificação SOQL ponta a ponta.",
+            impact:
+              "Entrega conformidade comprovada com o Princípio do Menor Privilégio e evidência auditável para times de InfoSec.",
+          },
+        },
+      ];
+
+      function renderCards() {
+        const oppGrid = document.getElementById("grid-opportunities");
+        const strGrid = document.getElementById("grid-strengths");
+        oppGrid.innerHTML = "";
+        strGrid.innerHTML = "";
+
+        auditItems.forEach((item) => {
+          const content = item[currentLang];
+          const isOpp = item.type === "opportunity";
+          const badgeClass = isOpp
+            ? "bg-orange-500/10 border-orange-500/30 text-orange-400"
+            : "bg-emerald-500/10 border-emerald-500/30 text-emerald-400";
+          const borderHover = isOpp
+            ? "hover:border-orange-500/50"
+            : "hover:border-emerald-500/50";
+          const accentText = isOpp ? "text-orange-400" : "text-emerald-400";
+
+          const cardHtml = `
+            <article onclick="openModal('${item.id}')" class="audit-card cursor-pointer rounded-2xl bg-[#131823]/95 border border-slate-800 ${borderHover} p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold border ${badgeClass}">
+                    ${item.id}
+                  </span>
+                  <span class="text-[11px] font-mono text-slate-400">${item.category}</span>
+                </div>
+                <h3 class="text-base font-bold text-white leading-snug mb-2.5">${content.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">${content.summary}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono ${accentText}">
+                <span>${uiTranslations[currentLang].cardInspect}</span>
+              </div>
+            </article>
+          `;
+
+          if (isOpp) {
+            oppGrid.innerHTML += cardHtml;
+          } else {
+            strGrid.innerHTML += cardHtml;
+          }
+        });
+      }
+
+      function setLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+
+        const btnEn = document.getElementById("btn-en");
+        const btnPt = document.getElementById("btn-pt");
+
+        if (lang === "en") {
+          btnEn.className =
+            "px-2.5 py-1 rounded-md bg-orange-500 text-white font-semibold transition-all cursor-pointer";
+          btnPt.className =
+            "px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-all cursor-pointer";
+        } else {
+          btnPt.className =
+            "px-2.5 py-1 rounded-md bg-orange-500 text-white font-semibold transition-all cursor-pointer";
+          btnEn.className =
+            "px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-all cursor-pointer";
+        }
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (uiTranslations[lang][key]) {
+            el.innerHTML = uiTranslations[lang][key];
+          }
+        });
+
+        renderCards();
+      }
+
+      function openModal(id) {
+        const item = auditItems.find((i) => i.id === id);
+        if (!item) return;
+
+        const content = item[currentLang];
+        const isOpp = item.type === "opportunity";
+        const modal = document.getElementById("scp-modal");
+        const badge = document.getElementById("modal-badge");
+
+        badge.className = isOpp
+          ? "inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono mb-3 bg-orange-500/10 border border-orange-500/30 text-orange-400"
+          : "inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono mb-3 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400";
+
+        badge.textContent = `${item.id} · ${item.category}`;
+        document.getElementById("modal-title").textContent = content.title;
+        document.getElementById("modal-happened").textContent = content.happened;
+        document.getElementById("modal-expected").textContent = content.expected;
+        document.getElementById("modal-impact").textContent = content.impact;
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeModal() {
+        const modal = document.getElementById("scp-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      document
+        .getElementById("mobile-menu-btn")
+        .addEventListener("click", () => {
+          document.getElementById("mobile-menu").classList.toggle("hidden");
+        });
+
+      document.querySelectorAll("#mobile-menu a").forEach((link) => {
+        link.addEventListener("click", () => {
+          document.getElementById("mobile-menu").classList.add("hidden");
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+
+      document.getElementById("scp-modal").addEventListener("click", (e) => {
+        if (e.target.id === "scp-modal") closeModal();
+      });
+
+      // Initialize in English for Farah Bashir presentation
+      setLanguage("en");
+    </script>
+  </body>
+</html>
